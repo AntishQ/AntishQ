@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Опросник: геометрия, 10 класс, § 1–4</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Латотин, Чеботаревский, Горбунова · Геометрия, 10 класс</p>
+      <h1>Опросник по § 1–4</h1>
+      <p class="lead">Определения, аксиомы, теоремы, свойства и правила из первых четырёх параграфов.</p>
+    </div>
+    <p class="count" id="total-count"></p>
+  </header>
+
+  <main>
+    <section class="panel" id="setup">
+      <h2>Как проходить</h2>
+      <div class="modes" role="radiogroup" aria-label="Режим">
+        <label class="mode">
+          <input type="radio" name="mode" value="oral" checked>
+          <span>
+            <strong>Устный опрос</strong>
+            Сначала ответьте сами, затем откройте формулировку из учебника и отметьте, знаете ли вы её.
+          </span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="test">
+          <span>
+            <strong>Проверка с выбором ответа</strong>
+            Выберите верную формулировку. После ответа появится полный ответ.
+          </span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="list">
+          <span>
+            <strong>Список вопросов</strong>
+            Все вопросы выбранных параграфов. Ответы можно открыть по одному или все сразу.
+          </span>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Параграфы</legend>
+        <label><input type="checkbox" name="para" value="1" checked> § 1. Пространственные фигуры</label>
+        <label><input type="checkbox" name="para" value="2" checked> § 2. Прямые и плоскости</label>
+        <label><input type="checkbox" name="para" value="3" checked> § 3. Построение сечений многогранников</label>
+        <label><input type="checkbox" name="para" value="4" checked> § 4. Взаимное расположение прямых в пространстве</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Что спрашивать</legend>
+        <label><input type="checkbox" name="kind" value="определение" checked> Определения</label>
+        <label><input type="checkbox" name="kind" value="аксиома" checked> Аксиомы</label>
+        <label><input type="checkbox" name="kind" value="теорема" checked> Теоремы</label>
+        <label><input type="checkbox" name="kind" value="свойство" checked> Свойства</label>
+        <label><input type="checkbox" name="kind" value="правило" checked> Правила</label>
+      </fieldset>
+
+      <label class="shuffle"><input type="checkbox" id="shuffle" checked> Перемешать вопросы</label>
+      <p class="hint" id="setup-hint"></p>
+      <button type="button" class="primary" id="start">Начать</button>
+    </section>
+
+    <section class="panel hidden" id="session" aria-live="polite">
+      <div class="session-bar">
+        <p id="progress"></p>
+        <button type="button" class="ghost" id="back">К настройкам</button>
+      </div>
+      <div class="meter" aria-hidden="true"><span id="meter"></span></div>
+      <article id="card"></article>
+    </section>
+
+    <section class="panel hidden" id="result">
+      <h2>Итог</h2>
+      <p id="result-text"></p>
+      <div id="mistakes"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="retry-missed">Повторить то, что не получилось</button>
+        <button type="button" class="ghost" id="again">К настройкам</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
